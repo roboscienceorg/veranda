@@ -38,8 +38,7 @@ jobs:
 
     - name: Install colcon extension
       run: |
-        cd veranda
-        pip install --user -e .colcon_extension/
+        pip install --user -e veranda/.colcon_extension
 
     - name: Build workspace
       run: |
@@ -130,8 +129,7 @@ jobs:
     - name: Install colcon extension
       shell: cmd
       run: |
-        cd veranda
-        pip install -e .colcon_extension\
+        pip install -e veranda\.colcon_extension
 
     - name: Build workspace
       shell: cmd

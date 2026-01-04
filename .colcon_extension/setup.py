@@ -1,11 +1,11 @@
 """Setup for colcon-merge-compile-commands extension."""
 
-from setuptools import setup
+from setuptools import setup, find_packages
 
 setup(
     name='colcon-merge-compile-commands',
     version='1.0.0',
-    packages=['colcon_merge_compile_commands'],
+    packages=find_packages(where='.'),
     install_requires=[
         'colcon-core',
     ],
@@ -26,4 +26,5 @@ setup(
         'Programming Language :: Python :: 3',
         'Topic :: Software Development :: Build Tools',
     ],
+    zip_safe=False,
 )
