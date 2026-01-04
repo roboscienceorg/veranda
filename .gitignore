@@ -313,3 +313,11 @@ TSWLatexianTemp*
 *.scc
 
 *.kate-swp
+
+# Colcon build artifacts
+build/
+install/
+log/
+
+# Merged compile commands at workspace root
+/compile_commands.json
