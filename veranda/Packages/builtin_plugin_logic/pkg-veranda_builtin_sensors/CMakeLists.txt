@@ -81,9 +81,9 @@ add_library(${PROJECT_NAME} SHARED ${CPP_SRCS} ${MOC_HDRS})
 target_include_directories(${PROJECT_NAME}
     PUBLIC
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
-        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include/veranda_sensors>
         $<INSTALL_INTERFACE:include/${PROJECT_NAME}>
     PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}/include/veranda_sensors
         ${CMAKE_CURRENT_BINARY_DIR}
 )
 
