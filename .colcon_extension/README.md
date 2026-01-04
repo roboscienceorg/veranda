@@ -27,6 +27,8 @@ pip install --user -e .colcon_extension/
 
 ## Usage
 
+### Basic Usage
+
 Once installed, simply build your workspace as normal:
 
 ```bash
@@ -41,6 +43,37 @@ After the build completes, you'll see:
 ```
 
 The consolidated `compile_commands.json` will be at your workspace root and will include all compilation units from all packages.
+
+### Configurable Output Location
+
+You can customize where the merged `compile_commands.json` is written using the `COLCON_COMPILE_COMMANDS_OUTPUT` environment variable:
+
+**Workspace root (default):**
+```bash
+colcon build
+# Creates: compile_commands.json at workspace root
+```
+
+**Build directory:**
+```bash
+export COLCON_COMPILE_COMMANDS_OUTPUT=build
+colcon build
+# Creates: build/compile_commands.json
+```
+
+**Custom relative path:**
+```bash
+export COLCON_COMPILE_COMMANDS_OUTPUT=.vscode/compile_commands.json
+colcon build
+# Creates: .vscode/compile_commands.json (relative to workspace root)
+```
+
+**Absolute path:**
+```bash
+export COLCON_COMPILE_COMMANDS_OUTPUT=/tmp/compile_commands.json
+colcon build
+# Creates: /tmp/compile_commands.json
+```
 
 ## How It Works
 

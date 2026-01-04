@@ -36,11 +36,25 @@ jobs:
         cd veranda
         rosdep install --from-paths Packages --ignore-src -r -y
 
+    - name: Install colcon extension
+      run: |
+        cd veranda
+        pip install --user -e .colcon_extension/
+
     - name: Build workspace
       run: |
         cd veranda
         source /opt/ros/jazzy/setup.bash
         colcon build --symlink-install
+
+    - name: Validate compile_commands.json
+      run: |
+        cd veranda
+        python3 .github/scripts/validate_compile_commands.py \
+          --min-packages 5 \
+          --require-package veranda_core_api \
+          --require-package veranda_core \
+          --require-package veranda_box2d
 
     - name: Run tests
       run: |
@@ -113,6 +127,12 @@ jobs:
       run: |
         choco install -y wget
 
+    - name: Install colcon extension
+      shell: cmd
+      run: |
+        cd veranda
+        pip install -e .colcon_extension\
+
     - name: Build workspace
       shell: cmd
       run: |
@@ -122,6 +142,12 @@ jobs:
         REM Without this, CMake may find Python 3.12 which lacks the catkin_pkg module.
         REM Disable desktop notifications to avoid Windows message handling errors in CI
         colcon build --symlink-install --event-handlers console_direct+ desktop_notification- --cmake-args -DCMAKE_BUILD_TYPE=Release -DPython3_EXECUTABLE=C:\hostedtoolcache\windows\Python\3.9.13\x64\python.exe -DBUILD_TESTING=${{ matrix.build-testing }}
+
+    - name: Validate compile_commands.json
+      shell: cmd
+      run: |
+        cd veranda
+        python .github\scripts\validate_compile_commands.py --min-packages 5 --require-package veranda_core_api --require-package veranda_core --require-package veranda_box2d
 
     - name: Run tests
       if: matrix.build-testing == 'ON'

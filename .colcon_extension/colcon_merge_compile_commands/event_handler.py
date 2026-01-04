@@ -59,8 +59,34 @@ class MergeCompileCommandsEventHandler(EventHandlerExtensionPoint):
         if hasattr(context, 'jobs'):
             self._total_jobs = len(context.jobs)
 
+    def _get_output_location(self):
+        """Determine output location for merged compile_commands.json.
+
+        Priority:
+        1. COLCON_COMPILE_COMMANDS_OUTPUT environment variable
+        2. build/ directory (if output path is 'build')
+        3. Workspace root (default)
+        """
+        env_output = os.getenv('COLCON_COMPILE_COMMANDS_OUTPUT', '').strip()
+
+        if env_output:
+            # If it's an absolute path, use it directly
+            output_path = Path(env_output)
+            if output_path.is_absolute():
+                return output_path
+
+            # If it's 'build', use build directory
+            if env_output == 'build':
+                return self._build_base / 'compile_commands.json'
+
+            # Otherwise treat as relative to workspace root
+            return self._merge_base / env_output
+
+        # Default to workspace root
+        return self._merge_base / 'compile_commands.json'
+
     def _merge_compile_commands(self):
-        """Write merged compile_commands.json to workspace root."""
+        """Write merged compile_commands.json to configured location."""
         if not self._compile_commands:
             return
 
@@ -68,7 +94,10 @@ class MergeCompileCommandsEventHandler(EventHandlerExtensionPoint):
             print("Warning: Could not determine workspace root for compile_commands.json")
             return
 
-        output_file = self._merge_base / 'compile_commands.json'
+        output_file = self._get_output_location()
+
+        # Ensure parent directory exists
+        output_file.parent.mkdir(parents=True, exist_ok=True)
 
         try:
             # Sort by file for consistency

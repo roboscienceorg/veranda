@@ -196,6 +196,57 @@ If you update the extension code:
 pip install --user --force-reinstall -e .colcon_extension/
 ```
 
+### Configurable Output Location
+
+By default, the merged `compile_commands.json` is written to the workspace root. You can customize this using the `COLCON_COMPILE_COMMANDS_OUTPUT` environment variable:
+
+**Build directory:**
+```bash
+export COLCON_COMPILE_COMMANDS_OUTPUT=build
+colcon build
+# Creates: build/compile_commands.json
+```
+
+**Custom relative path:**
+```bash
+export COLCON_COMPILE_COMMANDS_OUTPUT=.vscode/compile_commands.json
+colcon build
+# Creates: .vscode/compile_commands.json
+```
+
+**Absolute path:**
+```bash
+export COLCON_COMPILE_COMMANDS_OUTPUT=/tmp/compile_commands.json
+colcon build
+```
+
+### Validating Merged Compile Commands
+
+The repository includes a validation script at `.github/scripts/validate_compile_commands.py` that checks:
+- File exists and contains valid JSON
+- Multiple packages are represented
+- Required packages have entries
+
+**Usage:**
+```bash
+# Basic validation
+python3 .github/scripts/validate_compile_commands.py
+
+# Require minimum 5 packages
+python3 .github/scripts/validate_compile_commands.py --min-packages 5
+
+# Require specific packages
+python3 .github/scripts/validate_compile_commands.py \
+  --require-package veranda_core_api \
+  --require-package veranda_core \
+  --require-package veranda_box2d
+
+# Validate file in build directory
+python3 .github/scripts/validate_compile_commands.py build/compile_commands.json
+```
+
+This validation runs automatically in CI/CD to ensure the merged file is correctly generated.
+
 ## Testing
 
 ```bash
