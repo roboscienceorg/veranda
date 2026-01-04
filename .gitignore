@@ -290,6 +290,7 @@ TSWLatexianTemp*
 *_i.h
 *.ilk
 *.meta
+!colcon.meta
 *.obj
 *.iobj
 *.pch
