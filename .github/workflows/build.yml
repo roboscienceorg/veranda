@@ -36,14 +36,12 @@ jobs:
         cd veranda
         rosdep install --from-paths Packages --ignore-src -r -y
 
-    - name: Install colcon extension
-      run: |
-        pip install --user -e veranda/.colcon_extension
-
     - name: Build workspace
       run: |
         cd veranda
         source /opt/ros/jazzy/setup.bash
+        # Make colcon extension discoverable
+        export PYTHONPATH="${PWD}/.colcon_extension:${PYTHONPATH}"
         colcon build --symlink-install
 
     - name: Validate compile_commands.json
@@ -126,16 +124,13 @@ jobs:
       run: |
         choco install -y wget
 
-    - name: Install colcon extension
-      shell: cmd
-      run: |
-        pip install -e veranda\.colcon_extension
-
     - name: Build workspace
       shell: cmd
       run: |
         call C:\dev\jazzy\ros2-windows\local_setup.bat
         cd veranda
+        REM Make colcon extension discoverable
+        set PYTHONPATH=%CD%\.colcon_extension;%PYTHONPATH%
         REM Force CMake to use Python 3.9 by explicitly passing Python3_EXECUTABLE.
         REM Without this, CMake may find Python 3.12 which lacks the catkin_pkg module.
         REM Disable desktop notifications to avoid Windows message handling errors in CI

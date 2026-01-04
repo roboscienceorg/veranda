@@ -6,12 +6,12 @@ This document covers the development workflow and tooling for the Veranda projec
 
 ### First-Time Setup
 
-1. **Install the workspace extensions:**
+1. **Configure the workspace extensions:**
    ```bash
-   ./setup_workspace.sh
+   source .colcon/colcon_setup.sh
    ```
 
-   This installs the colcon extension for merged compile commands.
+   This makes the colcon extension discoverable (adds to PYTHONPATH).
 
 2. **Build the workspace:**
    ```bash
@@ -189,12 +189,19 @@ The extension lives in `.colcon_extension/`:
     └── event_handler.py              # Core logic
 ```
 
-### Reinstalling the Extension
+### Activating the Extension
 
-If you update the extension code:
+The extension is part of the workspace and doesn't require installation. Just ensure it's on PYTHONPATH:
+
 ```bash
-pip install --user --force-reinstall -e .colcon_extension/
+# Quick activation for current shell
+source .colcon/colcon_setup.sh
+
+# Or manually
+export PYTHONPATH="$(pwd)/.colcon_extension:${PYTHONPATH}"
 ```
+
+After updating extension code, no reinstall needed - just rebuild with the extension active.
 
 ### Configurable Output Location
 

@@ -11,18 +11,24 @@ This colcon extension automatically merges all `compile_commands.json` files fro
 
 ## Installation
 
-The extension is automatically installed when you run the project setup:
+The extension does not require installation - it's automatically discovered by colcon when you set `PYTHONPATH`:
 
+**Quick setup (one-time):**
 ```bash
 # From the workspace root
-pip install -e .colcon_extension/
+source .colcon/colcon_setup.sh
 ```
 
-Or if you're using a virtual environment or ROS workspace:
-
+**Manual setup:**
 ```bash
-# Activate your environment first, then:
-pip install --user -e .colcon_extension/
+# Add to your shell (from workspace root)
+export PYTHONPATH="$(pwd)/.colcon_extension:${PYTHONPATH}"
+```
+
+**Permanent setup (optional):**
+Add to your `~/.bashrc` or `~/.zshrc`:
+```bash
+export PYTHONPATH="/path/to/veranda/.colcon_extension:${PYTHONPATH}"
 ```
 
 ## Usage
@@ -105,9 +111,7 @@ clangd will automatically find `compile_commands.json` in the workspace root.
 
 ## Uninstalling
 
-```bash
-pip uninstall colcon-merge-compile-commands
-```
+Simply remove the `PYTHONPATH` export from your shell profile if you added it. No packages to uninstall!
 
 ## Development
 
